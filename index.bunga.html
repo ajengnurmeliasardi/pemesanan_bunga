@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemesanan Bunga</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6f0; /* pink pastel */
+      color: #444;
+    }
+
+    header {
+      background-color: #ff99cc;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      font-weight: bold;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-size: 1.2em;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .order-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 15px 40px;
+      background-color: #ff66b2;
+      color: white;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background-color: #ff3385;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #ff99cc;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌸 Toko Bunga Hati 🌸</h1>
+    <p>Pesan bunga cantik untuk orang tersayang 💕</p>
+  </header>
+
+  <section class="gallery">
+    <img src="bunga anggrek.jpg" alt="Bunga 1">
+    <img src="bunga pot hitam.jpg" alt="Bunga 2">
+    <img src="megang bunga.jpg" alt="Bunga 3">
+    <img src="bunga tulip.jpg" alt="Bunga 4">
+  </section>
+
+
+  <footer>
+    <p>© 2025 Toko Bunga Hati - Dibuat dengan ❤</p>
+  </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesanan Bunga Hati</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f0;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      text-align: center;
+      padding: 50px;
+    }
+    .hidden {
+      display: none;
+    }
+    .fade {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .fade.show {
+      opacity: 1;
+    }
+    button {
+      background-color: #ff4da6;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e60073;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 kolom sejajar */
+      gap: 20px;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+    .product {
+      background: #fff;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+    .cart {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 300px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -4px 0 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .cart h2 {
+      margin-top: 0;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 5px;
+    }
+    .cart-item img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      margin-right: 10px;
+    }
+    .cart-total {
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tampilan Awal -->
+  <div id="landing" class="container fade show">
+    <h1>Selamat Datang di Toko Bunga Pink 🌸</h1>
+    <p>Klik tombol di bawah untuk mulai memesan bunga cantik.</p>
+    <button onclick="showShop()">Pesan Sekarang</button>
+  </div>
+
+  <!-- Tampilan Kedua -->
+  <div id="shop" class="hidden fade">
+    <h1 style="text-align:center; padding:20px;">Pilih Bunga Favoritmu 🌸</h1>
+    <div class="products" id="products"></div>
+    <div class="cart" id="cart">
+      <h2>Keranjang</h2>
+      <div id="cart-items"></div>
+      <div class="cart-total" id="cart-total">Total: Rp0</div>
+      <button onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Bunga anggrek", price: 50000, image: "bunga anggrek.jpg" },
+      { id: 2, name: "Bunga pot gelas", price: 60000, image: "bunga pot gelas.jpg" },
+      { id: 3, name: "Pot plastik", price: 70000, image: "pot plastik.jpg" },
+      { id: 4, name: "Tangkai bunga", price: 55000, image: "tangkai bunga.jpg" },
+      { id: 5, name: "Pot gelas", price: 65000, image: "pot gelas.jpg" },
+      { id: 6, name: "Bunga mawar", price: 75000, image: "bunga mawar.jpg" }
+    ];
+
+    let cart = [];
+
+    function showShop() {
+      const landing = document.getElementById("landing");
+      const shop = document.getElementById("shop");
+
+      landing.classList.remove("show");
+      setTimeout(() => {
+        landing.classList.add("hidden");
+        shop.classList.remove("hidden");
+        setTimeout(() => shop.classList.add("show"), 50);
+      }, 800);
+    }
+
+    function renderProducts() {
+      const productsContainer = document.getElementById("products");
+      products.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" />
+          <h3>${p.name}</h3>
+          <p>Rp${p.price.toLocaleString()}</p>
+          <input type="number" id="qty-${p.id}" value="1" min="1" style="width:60px;" />
+          <button onclick="addToCart(${p.id})">Pesan</button>
+        `;
+        productsContainer.appendChild(div);
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const qty = parseInt(document.getElementById(`qty-${id}`).value);
+      const cartItem = { ...product, qty };
+      cart.push(cartItem);
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartContainer = document.getElementById("cart-items");
+      cartContainer.innerHTML = "";
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price * item.qty;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div style="display:flex; align-items:center;">
+            <img src="${item.image}" alt="${item.name}" />
+            <div>
+              ${item.name} x${item.qty}<br />Rp${(item.price * item.qty).toLocaleString()}
+            </div>
+          </div>
+          <button onclick="removeFromCart(${index})" style="background:red; padding:5px 10px; font-size:12px;">Hapus</button>
+        `;
+        cartContainer.appendChild(div);
+      });
+      document.getElementById("cart-total").innerText = "Total: Rp" + total.toLocaleString();
+    }
+
+    function checkout() {
+      if(cart.length === 0){
+        alert("Keranjang masih kosong!");
+        return;
+      }
+      alert("Pesanan berhasil! Terima kasih sudah belanja 🌸");
+      cart = [];
+      renderCart();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
